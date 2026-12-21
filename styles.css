@@ -44,3 +44,41 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .wish-preview.reveal{animation:wishReveal .9s cubic-bezier(.16,1,.3,1)}@keyframes wishReveal{0%{opacity:.45;transform:perspective(900px) rotateX(12deg) scale(.92);filter:brightness(1.8)}65%{transform:perspective(900px) rotateX(-2deg) scale(1.025)}100%{opacity:1;transform:perspective(900px) rotateX(0) scale(1);filter:brightness(1)}}
 @media(max-width:680px){.countdown-wrap{margin-top:21px}.countdown{gap:9px}.countdown b{font-size:19px}.gift-orb{right:-5px;top:51%;width:70px;height:70px}.gift-box{font-size:23px}.ring-one{width:300px;height:300px}.ring-two{width:340px;height:340px}.hero-art{animation:artReveal 1.2s .1s both}}
 @media(prefers-reduced-motion:reduce){.year-card,.year-number,.orbit-a,.orbit-b,.spark,.floating-note,.magic-ring,.gift-orb,.preview-year,.preview-recipient,.step-icon,body:before{animation:none!important}}
+
+
+/* Clearly labeled, user-initiated sponsored link shown after wish creation */
+.smartlink-ad{margin:18px 0 8px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid rgba(232,199,131,.42);border-radius:18px;background:linear-gradient(115deg,rgba(232,199,131,.13),rgba(25,24,49,.92) 55%,rgba(88,55,128,.18));box-shadow:0 12px 36px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+.smartlink-ad[hidden]{display:none}
+.smartlink-ad-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.smartlink-ad-copy strong{color:#f7e5bd;font-size:14px;letter-spacing:.01em}
+.smartlink-ad-copy small{color:#bdb4c9;font-size:11px;line-height:1.5}
+.smartlink-ad .ad-label{width:max-content;padding:3px 7px;border-radius:999px;border:1px solid rgba(232,199,131,.45);color:#e8c783;font-size:9px;font-weight:800;letter-spacing:.13em}
+.smartlink-ad-link{flex:0 0 auto;padding:10px 13px;border-radius:999px;background:linear-gradient(120deg,#f1d69b,#c99a4d);color:#21182b;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;transition:transform .2s,filter .2s}
+.smartlink-ad-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@media(max-width:520px){.smartlink-ad{align-items:flex-start;flex-direction:column}.smartlink-ad-link{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.smartlink-ad-link{transition:none}}
+
+/* Five selectable wish animation styles */
+#wishPreview[data-animation="royal"]{--wish-glow:#e8c783;}
+#wishPreview[data-animation="fireworks"]{--wish-glow:#ffb45e;}
+#wishPreview[data-animation="magic"]{--wish-glow:#b99aff;}
+#wishPreview[data-animation="neon"]{--wish-glow:#52f4ff;}
+#wishPreview[data-animation="confetti"]{--wish-glow:#ff83bd;}
+#wishPreview[data-animation="royal"] .preview-year{ text-shadow:0 0 14px #f5d78a,0 0 45px #d6a94b; }
+#wishPreview[data-animation="fireworks"]{animation:fireworkWish 1.15s ease both;}
+#wishPreview[data-animation="fireworks"] .preview-decoration{animation:fireworkSpark .8s ease-in-out infinite alternate;}
+#wishPreview[data-animation="magic"]{animation:magicWish 1.2s cubic-bezier(.16,1,.3,1) both;}
+#wishPreview[data-animation="magic"] .preview-shimmer{animation:magicSweep 2.6s ease-in-out infinite;}
+#wishPreview[data-animation="neon"]{box-shadow:0 0 0 1px #52f4ff55,0 0 28px #52f4ff44,inset 0 0 38px #52f4ff18;animation:neonWish 2.4s ease-in-out infinite alternate;}
+#wishPreview[data-animation="neon"] .preview-year{color:#d8fcff;text-shadow:0 0 8px #52f4ff,0 0 30px #52f4ff,0 0 65px #9c7bff;}
+#wishPreview[data-animation="confetti"]{animation:confettiWish .95s cubic-bezier(.2,.8,.2,1) both;}
+#wishPreview[data-animation="confetti"] .preview-decoration{color:#ffb1d4;text-shadow:0 0 18px #ff83bd;animation:confettiTwinkle .7s ease-in-out infinite alternate;}
+#wishPreview.anim-replay{animation-duration:1.15s!important;}
+@keyframes fireworkWish{0%{opacity:.2;transform:scale(.82);filter:brightness(2.2)}55%{opacity:1;transform:scale(1.035);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes fireworkSpark{to{transform:scale(1.18) rotate(12deg);filter:drop-shadow(0 0 14px #ffb45e)}}
+@keyframes magicWish{0%{opacity:0;transform:perspective(900px) rotateY(24deg) scale(.88);filter:blur(8px)}100%{opacity:1;transform:perspective(900px) rotateY(0) scale(1);filter:blur(0)}}
+@keyframes magicSweep{0%{transform:translateX(-70%) rotate(8deg)}100%{transform:translateX(70%) rotate(8deg)}}
+@keyframes neonWish{from{filter:saturate(1);box-shadow:0 0 0 1px #52f4ff44,0 0 18px #52f4ff33,inset 0 0 22px #52f4ff10}to{filter:saturate(1.35);box-shadow:0 0 0 1px #52f4ff99,0 0 42px #52f4ff66,inset 0 0 48px #52f4ff22}}
+@keyframes confettiWish{0%{opacity:0;transform:translateY(25px) scale(.9)}65%{opacity:1;transform:translateY(-5px) scale(1.025)}100%{transform:translateY(0) scale(1)}}
+@keyframes confettiTwinkle{to{transform:rotate(8deg) scale(1.2);filter:drop-shadow(0 0 12px #ff83bd)}}
+@media(prefers-reduced-motion:reduce){#wishPreview[data-animation],#wishPreview[data-animation] *{animation:none!important}}

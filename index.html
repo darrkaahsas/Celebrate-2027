@@ -79,6 +79,14 @@
           <input id="receiver" name="receiver" maxlength="40" placeholder="e.g. Riya" required>
           <label for="languageSelect" data-i18n="languageLabel">Wish language</label>
           <select id="languageSelect"><option value="en">English</option><option value="hi">हिंदी</option></select>
+          <label for="animationSelect">Choose animation style</label>
+          <select id="animationSelect">
+            <option value="royal">1. Royal Gold Reveal</option>
+            <option value="fireworks">2. Fireworks Burst</option>
+            <option value="magic">3. Magical Glow</option>
+            <option value="neon">4. Neon Pulse</option>
+            <option value="confetti">5. Confetti Celebration</option>
+          </select>
           <label data-i18n="photoLabel">Add a photo (optional)</label>
           <label class="upload-box" for="photoInput"><span class="upload-icon">＋</span><span><b data-i18n="uploadTitle">Choose a photo</b><small data-i18n="uploadDesc">JPG or PNG · stays in this browser preview</small></span><span class="upload-action" data-i18n="browse">Browse</span></label>
           <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -99,9 +107,12 @@
             <div class="preview-footer">CELEBRATE <b>2027</b> <span>✧</span></div>
           </article>
           <div class="preview-actions">
-            <button id="downloadBtn" class="secondary-btn" type="button">↓ <span data-i18n="downloadCard">Download card</span></button>
-            <button id="shareBtn" class="secondary-btn" type="button">↗ <span data-i18n="shareWish">Share wish</span></button>
+            <button id="shareBtn" class="secondary-btn" type="button">↗ <span data-i18n="shareWish">Share wish link</span></button>
           </div>
+          <aside class="smartlink-ad" id="smartlinkAd" hidden aria-label="Sponsored advertisement">
+            <div class="smartlink-ad-copy"><span class="ad-label">SPONSORED</span><strong>✨ Discover something special</strong><small>Support Celebrate 2027 — open this sponsored link if you’re interested.</small></div>
+            <a class="smartlink-ad-link" href="https://uplcm.com/4/12442201" target="_blank" rel="noopener noreferrer sponsored">Visit Sponsor ↗</a>
+          </aside>
           <p class="preview-hint" data-i18n="previewHint">Choose a template below, then personalize it with the form.</p>
         </div>
       </div>
@@ -133,7 +144,7 @@
         <div class="steps-grid">
           <div class="step-card"><span class="step-icon">✧</span><small>01</small><h3 data-i18n="stepOneTitle">Pick your message</h3><p data-i18n="stepOneText">Browse the gallery and choose a wish that matches your feeling.</p></div>
           <div class="step-card"><span class="step-icon">✎</span><small>02</small><h3 data-i18n="stepTwoTitle">Add your names</h3><p data-i18n="stepTwoText">Personalize the greeting with the sender and recipient names.</p></div>
-          <div class="step-card"><span class="step-icon">♡</span><small>03</small><h3 data-i18n="stepThreeTitle">Share the joy</h3><p data-i18n="stepThreeText">Download your greeting card or share the message with friends.</p></div>
+          <div class="step-card"><span class="step-icon">♡</span><small>03</small><h3 data-i18n="stepThreeTitle">Share the joy</h3><p data-i18n="stepThreeText">Open a personalized wish link and share the joy with friends.</p></div>
         </div>
       </div>
     </section>

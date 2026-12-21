@@ -7,26 +7,21 @@ Files:
 
 Run:
 1. Keep all three files in the same folder.
-2. Open index.html in a modern browser, or upload the folder to a static host.
-3. Internet is needed for the optional Google Fonts import; system fonts are used as fallback.
+2. Deploy the folder to a static HTTPS host (for example, Cloudflare Pages).
+3. Share links work against the deployed page URL; opening a link restores the wish, names, language, and selected animation.
 
 Included:
-- Responsive landing page and creator UI
-- 20 bilingual wish templates and category filters
+- Responsive landing page and 20 bilingual wish templates
 - Sender/recipient personalization
-- Optional local photo preview (not uploaded to a server)
-- PNG greeting-card download
-- Native share / copy fallback
-- Animated countdown to 2027 (India time)
-- Floating 3D-style hero card, glowing orbit rings and animated light effects
-- Interactive gift button with confetti burst
-- Wish reveal animation and enhanced fireworks
-- Lightweight decorative fireworks
-- Reduced-motion support
+- Five selectable wish animation styles
+- Shareable wish URLs (wish data is encoded in the URL fragment)
+- Sponsored SmartLink banner, shown after a wish is created
+- Lightweight fireworks, confetti and reduced-motion support
 
-Prototype limitations:
-- No database, permanent shareable wish URLs, server-side Open Graph previews, AI integrations,
-  real background music, MP4/PDF rendering, admin dashboard, or ad network integration.
-- Form data and selected photo remain local to the browser session.
+Important limitations:
+- Share-link data is encoded, NOT encrypted; avoid sensitive information.
+- Optional uploaded photos stay in the creator's browser and are not included in shared links.
+- Static links do not use a database and cannot provide server-generated per-wish Open Graph previews.
+- No permanent database, AI integrations, MP4/PDF export, admin dashboard, or ad-network reporting.
+- SmartLink destination has not been independently verified.
 - Do not put secret API keys in frontend JavaScript.
-- Add a backend and privacy/legal review before collecting user data or launching ads.
