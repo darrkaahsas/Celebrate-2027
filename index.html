@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="Create a magical, personalized New Year 2027 greeting with Celebrate 2027.">
+  <title>Celebrate 2027 — Make a Wish</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Celebrate 2027 home">
+      <span class="brand-mark">✦</span><span>Celebrate <b>2027</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#create" data-i18n="createNav">Create Wish</a>
+      <a href="#gallery" data-i18n="galleryNav">Wish Gallery</a>
+      <a href="#how" data-i18n="howNav">How It Works</a>
+    </nav>
+    <div class="top-actions">
+      <button id="languageBtn" class="language-btn" type="button" aria-label="Switch language">हिंदी</button>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Sound on/off">♫ <span id="soundState">Off</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">A LITTLE MAGIC FOR A BRAND NEW YEAR</span></div>
+        <h1><span data-i18n="heroLine1">Make 2027</span><br><em data-i18n="heroLine2">Unforgettable.</em></h1>
+        <p data-i18n="heroText">Create a beautiful New Year greeting, add a personal touch, and share a little happiness with someone special.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#create"><span data-i18n="startCreating">Start Creating</span><span>↗</span></a>
+          <a class="text-btn" href="#gallery" data-i18n="exploreWishes">Explore wishes <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><span class="avatar-stack"><i>✦</i><i>❋</i><i>✧</i></span><span data-i18n="heroFoot">A thoughtful message can brighten a whole year.</span></div>
+      </div>
+      <div class="hero-art" aria-label="New Year 2027 celebration illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-glow"></div>
+        <div class="year-card">
+          <div class="year-top"><span>✧ &nbsp; NEW BEGINNINGS</span><span>01 / 01</span></div>
+          <div class="year-number">20<span>27</span></div>
+          <div class="year-rule"></div>
+          <div class="year-message">A YEAR OF<br><strong>WONDER.</strong></div>
+          <div class="year-bottom"><span>✦</span><span>HAPPY NEW YEAR</span><span>✦</span></div>
+        </div>
+        <span class="spark spark-1">✦</span><span class="spark spark-2">✧</span><span class="spark spark-3">✴</span>
+        <div class="floating-note note-one">New dreams ✨</div><div class="floating-note note-two">New memories</div>
+      </div>
+      <div class="scroll-cue"><span></span><small data-i18n="scroll">SCROLL TO CREATE</small></div>
+    </section>
+
+    <section class="intro-strip">
+      <div><strong>01</strong><span data-i18n="stripOne">Choose a wish</span></div>
+      <div><strong>02</strong><span data-i18n="stripTwo">Make it yours</span></div>
+      <div><strong>03</strong><span data-i18n="stripThree">Share the joy</span></div>
+    </section>
+
+    <section class="section create-section" id="create">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="createEyebrow">YOUR MOMENT, YOUR MESSAGE</span></div>
+          <h2 data-i18n="createTitle">Create a wish <em>that feels personal.</em></h2></div>
+        <p data-i18n="createDesc">A few details are all it takes to turn a greeting into a memory.</p>
+      </div>
+      <div class="creator-grid">
+        <form id="wishForm" class="glass-panel form-panel">
+          <div class="panel-title"><span class="step-number">01</span><div><h3 data-i18n="detailsTitle">The little details</h3><p data-i18n="detailsDesc">Who is sending this wish?</p></div></div>
+          <label for="sender" data-i18n="senderLabel">Your name (sender)</label>
+          <input id="sender" name="sender" maxlength="40" placeholder="e.g. Ananya" required>
+          <label for="receiver" data-i18n="receiverLabel">Recipient's name</label>
+          <input id="receiver" name="receiver" maxlength="40" placeholder="e.g. Riya" required>
+          <label for="languageSelect" data-i18n="languageLabel">Wish language</label>
+          <select id="languageSelect"><option value="en">English</option><option value="hi">हिंदी</option></select>
+          <label data-i18n="photoLabel">Add a photo (optional)</label>
+          <label class="upload-box" for="photoInput"><span class="upload-icon">＋</span><span><b data-i18n="uploadTitle">Choose a photo</b><small data-i18n="uploadDesc">JPG or PNG · stays in this browser preview</small></span><span class="upload-action" data-i18n="browse">Browse</span></label>
+          <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div id="photoStatus" class="photo-status" aria-live="polite"></div>
+          <button class="primary-btn full-btn" type="submit"><span data-i18n="generateBtn">Create my greeting</span><span>✦</span></button>
+          <p class="privacy-note">♢ <span data-i18n="privacyNote">Your details are used only in this local preview. Don't upload private photos.</span></p>
+        </form>
+        <div class="preview-area">
+          <div class="preview-top"><span data-i18n="livePreview">LIVE PREVIEW</span><span class="live-dot"></span></div>
+          <article class="wish-preview" id="wishPreview">
+            <div class="preview-decoration">✦ &nbsp; ✧ &nbsp; ✦</div>
+            <div class="preview-kicker" data-i18n="previewKicker">A NEW YEAR WISH FOR YOU</div>
+            <div class="preview-year">2027</div>
+            <div class="preview-recipient" id="previewReceiver">Someone wonderful</div>
+            <p id="previewMessage">May the new year bring fresh hope, beautiful moments, and countless reasons to smile.</p>
+            <div class="preview-signoff"><span data-i18n="withLove">With warm wishes,</span><strong id="previewSender">Your friend</strong></div>
+            <div id="previewPhoto" class="preview-photo"></div>
+            <div class="preview-footer">CELEBRATE <b>2027</b> <span>✧</span></div>
+          </article>
+          <div class="preview-actions">
+            <button id="downloadBtn" class="secondary-btn" type="button">↓ <span data-i18n="downloadCard">Download card</span></button>
+            <button id="shareBtn" class="secondary-btn" type="button">↗ <span data-i18n="shareWish">Share wish</span></button>
+          </div>
+          <p class="preview-hint" data-i18n="previewHint">Choose a template below, then personalize it with the form.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="galleryEyebrow">FIND YOUR WORDS</span></div>
+          <h2 data-i18n="galleryTitle">A wish for <em>every kind of bond.</em></h2></div>
+        <p data-i18n="galleryDesc">Explore 20 thoughtful messages across different moods. Pick one to make it yours.</p>
+      </div>
+      <div class="filter-row" id="categoryFilters">
+        <button class="filter-chip active" data-category="All" data-i18n="all">All wishes</button>
+        <button class="filter-chip" data-category="Family" data-i18n="family">Family</button>
+        <button class="filter-chip" data-category="Friends" data-i18n="friends">Friends</button>
+        <button class="filter-chip" data-category="Motivation" data-i18n="motivation">Motivation</button>
+        <button class="filter-chip" data-category="Universal" data-i18n="universal">Universal</button>
+        <button class="filter-chip" data-category="Funny" data-i18n="funny">Funny</button>
+      </div>
+      <div class="wish-grid" id="wishGrid"></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section section-inner">
+        <div class="section-heading centered">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="howEyebrow">THREE LITTLE STEPS</span></div>
+          <h2 data-i18n="howTitle">Simple to make. <em>Lovely to receive.</em></h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><span class="step-icon">✧</span><small>01</small><h3 data-i18n="stepOneTitle">Pick your message</h3><p data-i18n="stepOneText">Browse the gallery and choose a wish that matches your feeling.</p></div>
+          <div class="step-card"><span class="step-icon">✎</span><small>02</small><h3 data-i18n="stepTwoTitle">Add your names</h3><p data-i18n="stepTwoText">Personalize the greeting with the sender and recipient names.</p></div>
+          <div class="step-card"><span class="step-icon">♡</span><small>03</small><h3 data-i18n="stepThreeTitle">Share the joy</h3><p data-i18n="stepThreeText">Download your greeting card or share the message with friends.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="cta-stars">✦ &nbsp; ✧ &nbsp; ✦</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ctaEyebrow">HERE'S TO WHAT'S NEXT</span></div>
+      <h2 data-i18n="ctaTitle">Make someone’s<br><em>New Year brighter.</em></h2>
+      <a class="primary-btn" href="#create"><span data-i18n="createAnother">Create a greeting</span><span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>Celebrate <b>2027</b></span></a>
+    <p data-i18n="footerText">A little sparkle. A lot of meaning.</p>
+    <span>© 2026 Celebrate 2027 · <span data-i18n="footerRights">Made for new beginnings</span></span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
