@@ -87,3 +87,10 @@ function burst(){if(particles.length>130)return;const x=Math.random()*innerWidth
 function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle="#e8c783";ctx.fillRect(p.x,p.y,2,2)}ctx.globalAlpha=1;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){if(Math.random()<.025)burst();requestAnimationFrame(animate)}}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)animate();
 renderGallery();updatePreview();
+
+// Countdown to the 2027 New Year in India (local browser time).
+function updateCountdown(){const target=new Date('2027-01-01T00:00:00+05:30').getTime();let diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const sec=Math.floor((diff%60000)/1000);[['days',d],['hours',h],['minutes',m],['seconds',sec]].forEach(([id,v])=>{const el=$(id);if(el)el.textContent=String(v).padStart(2,'0')});}
+updateCountdown();setInterval(updateCountdown,1000);
+function launchConfetti(){const host=$('celebrationBurst');if(!host)return;const colors=['#f6d98f','#fff0c8','#b69bff','#ff9eb8','#8ce6d2'];for(let i=0;i<90;i++){const p=document.createElement('i');p.className='confetti-piece';p.style.left=Math.random()*100+'%';p.style.background=colors[i%colors.length];p.style.setProperty('--drift',(Math.random()*260-130)+'px');p.style.setProperty('--fall',(2+Math.random()*2.3)+'s');p.style.animationDelay=(Math.random()*.65)+'s';host.appendChild(p);setTimeout(()=>p.remove(),5200)}}
+$('giftBtn')?.addEventListener('click',()=>{launchConfetti();burst();toast(currentLang==='hi'?'जादू खुल गया! नया साल मुबारक!':'A little New Year magic for you!')});
+$('wishForm')?.addEventListener('submit',()=>{const card=$('wishPreview');card.classList.remove('reveal');void card.offsetWidth;card.classList.add('reveal');launchConfetti();burst();});

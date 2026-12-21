@@ -17,6 +17,10 @@ Included:
 - Optional local photo preview (not uploaded to a server)
 - PNG greeting-card download
 - Native share / copy fallback
+- Animated countdown to 2027 (India time)
+- Floating 3D-style hero card, glowing orbit rings and animated light effects
+- Interactive gift button with confetti burst
+- Wish reveal animation and enhanced fireworks
 - Lightweight decorative fireworks
 - Reduced-motion support
 

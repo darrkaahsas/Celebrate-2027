@@ -38,10 +38,12 @@
           <a class="text-btn" href="#gallery" data-i18n="exploreWishes">Explore wishes <span>↓</span></a>
         </div>
         <div class="hero-proof"><span class="avatar-stack"><i>✦</i><i>❋</i><i>✧</i></span><span data-i18n="heroFoot">A thoughtful message can brighten a whole year.</span></div>
+        <div class="countdown-wrap" aria-label="Countdown to 2027"><span class="countdown-label">THE MAGIC BEGINS IN</span><div class="countdown" id="countdown"><div><b id="days">--</b><small>DAYS</small></div><i>:</i><div><b id="hours">--</b><small>HOURS</small></div><i>:</i><div><b id="minutes">--</b><small>MIN</small></div><i>:</i><div><b id="seconds">--</b><small>SEC</small></div></div></div>
       </div>
       <div class="hero-art" aria-label="New Year 2027 celebration illustration">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
         <div class="hero-glow"></div>
+        <div class="magic-ring ring-one"></div><div class="magic-ring ring-two"></div>
         <div class="year-card">
           <div class="year-top"><span>✧ &nbsp; NEW BEGINNINGS</span><span>01 / 01</span></div>
           <div class="year-number">20<span>27</span></div>
@@ -50,6 +52,7 @@
           <div class="year-bottom"><span>✦</span><span>HAPPY NEW YEAR</span><span>✦</span></div>
         </div>
         <span class="spark spark-1">✦</span><span class="spark spark-2">✧</span><span class="spark spark-3">✴</span>
+        <button class="gift-orb" id="giftBtn" type="button" aria-label="Open magical gift"><span class="gift-box">🎁</span><small>OPEN THE MAGIC</small></button>
         <div class="floating-note note-one">New dreams ✨</div><div class="floating-note note-two">New memories</div>
       </div>
       <div class="scroll-cue"><span></span><small data-i18n="scroll">SCROLL TO CREATE</small></div>
@@ -86,7 +89,7 @@
         <div class="preview-area">
           <div class="preview-top"><span data-i18n="livePreview">LIVE PREVIEW</span><span class="live-dot"></span></div>
           <article class="wish-preview" id="wishPreview">
-            <div class="preview-decoration">✦ &nbsp; ✧ &nbsp; ✦</div>
+            <div class="preview-decoration">✦ &nbsp; ✧ &nbsp; ✦</div><div class="preview-shimmer" aria-hidden="true"></div>
             <div class="preview-kicker" data-i18n="previewKicker">A NEW YEAR WISH FOR YOU</div>
             <div class="preview-year">2027</div>
             <div class="preview-recipient" id="previewReceiver">Someone wonderful</div>
@@ -150,6 +153,7 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="celebration-burst" id="celebrationBurst" aria-hidden="true"></div>
   <script src="app.js"></script>
 </body>
 </html>
